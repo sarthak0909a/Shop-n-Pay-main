@@ -1,0 +1,61 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+api-keys-*.csv
+*credentials*.json
+
+# IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+.AppleDouble
+__MACOSX/
+
+# Optional JavaScript development dependencies
+node_modules/
+playwright-report/
+test-results/
+dist/
+
+# Native build output, machine settings, and signing material
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+android/local.properties
+android/.gradle/
+android/.idea/
+android/**/build/
+ios/DerivedData/
+ios/**/xcuserdata/
+
+# Logs
+*.log
+logs/
+
+# Local databases
+*.db
+*.sqlite3
+
+# Temporary files
+*.tmp
+*.bak

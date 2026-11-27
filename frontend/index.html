@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Shop'n'Pay | A better shopping shortlist</title>
+
+    <meta name="theme-color" content="#f7f6f2">
+    <meta name="description" content="Discover products and compare options that fit your budget on any device.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/config.js" defer></script>
+    <script src="./js/app.js" defer></script>
+    <script src="./js/pwa.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#shopping-form">Skip to product search</a>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="/" class="brand">
+                <span class="brand-icon">S/</span>
+                Shop'n'Pay
+            </a>
+
+            <span class="header-label">
+                Find the right fit, within budget
+            </span>
+            <button id="install-button" class="secondary-button" type="button" hidden>
+                Install app
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <p id="connection-status" class="connection-status" role="status" hidden></p>
+        <section class="hero">
+            <div class="hero-badge">THE SHOPPING SHORTLIST</div>
+
+            <h1>
+                Buy better.
+                <span>Look closer.</span>
+            </h1>
+
+            <p>
+                Less scrolling, more certainty. Compare options within your
+                budget and see what’s actually worth a second look.
+            </p>
+        </section>
+
+        <section class="search-panel">
+            <form id="shopping-form">
+                <div class="form-group">
+                    <label for="query">
+                        What are you looking for?
+                    </label>
+
+                    <input
+                        type="text"
+                        id="query"
+                        name="query"
+                        placeholder="e.g. wireless headphones"
+                        maxlength="2000"
+                        required
+                    >
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="budget">
+                            Maximum budget
+                        </label>
+
+                        <input
+                            type="number"
+                            id="budget"
+                            name="budget"
+                            inputmode="numeric"
+                            min="1"
+                            max="2147483647"
+                            step="1"
+                            placeholder="5000"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="currency">
+                            Currency
+                        </label>
+
+                        <select id="currency" name="currency">
+                            <option value="INR">
+                                INR — Indian Rupee
+                            </option>
+                            <option value="USD">
+                                USD — US Dollar
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="source">
+                            Product source
+                        </label>
+
+                        <select id="source" name="source">
+                            <option value="serpapi">
+                                Live Shopping Search
+                            </option>
+                            <option value="demo">
+                                Demo Catalog
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button
+                        type="submit"
+                        id="search-button"
+                        class="primary-button"
+                    >
+                        Find Products
+                    </button>
+                    <button type="button" id="cancel-button" class="secondary-button" hidden>
+                        Cancel search
+                    </button>
+                    <button type="button" id="resume-button" class="secondary-button" hidden>
+                        Resume saved search
+                    </button>
+                </div>
+                <p id="saved-search-note" class="saved-search-note" hidden></p>
+            </form>
+        </section>
+
+        <section
+            id="status-section"
+            class="status-section"
+            role="status"
+            aria-live="polite"
+        ></section>
+        <section id="checkout-section" class="checkout-panel" hidden aria-live="polite">
+            <h2>Razorpay test checkout</h2>
+            <p id="checkout-status" role="status"></p>
+        </section>
+
+        <section id="intent-section" class="intelligence-panel" hidden
+                 aria-labelledby="intent-heading">
+            <h2 id="intent-heading">Your shopping intent</h2>
+            <p id="intent-query"></p>
+            <p id="intent-details" class="intelligence-details"></p>
+            <p id="intent-status" class="intelligence-details"></p>
+        </section>
+
+        <section
+            id="results-section"
+            class="results-section"
+            hidden
+        >
+            <div class="section-heading">
+                <div>
+                    <h2 id="results-heading" tabindex="-1">Recommended Products</h2>
+                    <p id="results-summary"></p>
+                </div>
+            </div>
+
+            <section id="ai-comparison-section" class="intelligence-panel" hidden
+                     aria-labelledby="ai-comparison-heading">
+                <h3 id="ai-comparison-heading">Product comparison</h3>
+                <p id="ai-comparison-summary"></p>
+                <p id="ai-comparison-status" class="intelligence-details"
+                   role="status" aria-live="polite"></p>
+            </section>
+
+            <div
+                id="product-grid"
+                class="product-grid"
+            ></div>
+        </section>
+
+        <section class="disclaimer">
+            <p>
+                External shopping listings are for comparison
+                only. Prices and stock availability may change.
+                Only in-stock demo products can use Razorpay test checkout.
+                Test payments do not purchase or ship real products.
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                Shop'n'Pay — A clearer way to compare.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

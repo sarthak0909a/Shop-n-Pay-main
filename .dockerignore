@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+.venv
+venv
+node_modules
+**/__pycache__
+**/.pytest_cache
+test-results
+playwright-report
+tests
+docs
+android
+ios
+mobile
+dist

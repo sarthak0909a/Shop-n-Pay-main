@@ -1,0 +1,27 @@
+{
+    "appId": "io.github.vaibhavi2k3.shopnpay",
+    "appName": "Shop'n'Pay",
+    "webDir": "dist/mobile",
+    "backgroundColor": "#0b1020",
+    "loggingBehavior": "debug",
+    "zoomEnabled": true,
+    "server": {
+        "hostname": "localhost",
+        "androidScheme": "https",
+        "iosScheme": "capacitor",
+        "cleartext": false
+    },
+    "android": {
+        "allowMixedContent": false
+    },
+    "ios": {
+        "contentInset": "never"
+    },
+    "plugins": {
+        "SystemBars": {
+            "insetsHandling": "css",
+            "initialViewportFitValueHint": "cover",
+            "style": "DARK"
+        }
+    }
+}
